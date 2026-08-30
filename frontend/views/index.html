@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Express Frontend</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .form-group { margin-bottom: 15px; }
+    input { padding: 8px; width: 250px; }
+    button { padding: 8px 16px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Enter Your Name</h2>
+  <form id="nameForm">
+    <div class="form-group">
+      <input type="text" id="name" placeholder="Enter name" required />
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <h3 id="responseMessage" style="margin-top: 20px; color: green;"></h3>
+  <script>
+    document.getElementById('nameForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+
+      try {
+        const response = await fetch('http://localhost:5000/process', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: name })
+        });
+        
+        const result = await response.json();
+        document.getElementById('responseMessage').innerText = result.message;
+      } catch (error) {
+        document.getElementById('responseMessage').innerText = 'Error connecting to backend.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+backend/venv/
+.env
+.env.local
+backend/venv/
+backend/__pycache__/
+frontend/node_modules/
+.vscode/
+.idea/
+
