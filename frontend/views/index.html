@@ -20,24 +20,30 @@
   </form>
 
   <h3 id="responseMessage" style="margin-top: 20px; color: green;"></h3>
-  <script>
-    document.getElementById('nameForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value;
+<script>
+  document.getElementById('nameForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
 
-      try {
-        const response = await fetch('http://localhost:5000/process', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: name })
-        });
-        
-        const result = await response.json();
+    try {
+      const response = await fetch('/process-name', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name })
+      });
+
+      const result = await response.json();
+      if (result.message) {
         document.getElementById('responseMessage').innerText = result.message;
-      } catch (error) {
-        document.getElementById('responseMessage').innerText = 'Error connecting to backend.';
+      } else if (result.error) {
+        document.getElementById('responseMessage').innerText = result.error;
+      } else {
+        document.getElementById('responseMessage').innerText = JSON.stringify(result);
       }
-    });
-  </script>
+    } catch (error) {
+      document.getElementById('responseMessage').innerText = 'Error connecting to backend.';
+    }
+  });
+</script>
 </body>
 </html>

@@ -21,9 +21,12 @@ def helloworld():
     return render_template_string(html_content)
 
 @app.route('/process', methods=['POST'])
-def process():
-    data = request.json
-    return jsonify({"message": f"Hello {data['name']}! Data received successfully."})
+def process_data():
+    data = request.get_json()
+    user_name=data.get('name','Guest')
+    return jsonify({
+	"status": "success",
+	"message": f"Hello {data['name']}! Data received successfully."}),200
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
